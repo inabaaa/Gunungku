@@ -1,0 +1,16 @@
+# Hasil build Maven / NetBeans
+target/
+build/
+dist/
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+
+# IDE lain
+.idea/
+*.iml
+.vscode/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
