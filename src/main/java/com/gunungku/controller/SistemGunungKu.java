@@ -1,8 +1,11 @@
 package com.gunungku.controller;
 
+import com.gunungku.database.GunungDAO;
 import com.gunungku.database.PenggunaDAO;
 import com.gunungku.exception.AutentikasiException;
 import com.gunungku.exception.ValidasiException;
+import com.gunungku.model.Gunung;
+import com.gunungku.model.JalurPendakian;
 import com.gunungku.model.Pendaki;
 import com.gunungku.model.Pengguna;
 import com.gunungku.model.Reservasi;
@@ -21,6 +24,7 @@ public class SistemGunungKu {
     private static SistemGunungKu instance;
 
     private final List<Pengguna> daftarPengguna = new ArrayList<>();
+    private final List<Gunung> daftarGunung = new ArrayList<>();
     private final List<Reservasi> daftarReservasi = new ArrayList<>();
     private Pengguna penggunaAktif;
 
@@ -40,6 +44,10 @@ public class SistemGunungKu {
     public void muatData() {
         daftarPengguna.clear();
         daftarPengguna.addAll(penggunaDAO.semua());
+
+        // Fitur 2 (Shafa): gunung, jalur, kuota
+        daftarGunung.clear();
+        daftarGunung.addAll(new GunungDAO().semua());
     }
 
     /** Menyimpan pengguna baru setelah memastikan email belum dipakai. */
@@ -103,6 +111,25 @@ public class SistemGunungKu {
         penggunaAktif = null;
     }
 
+    public Gunung cariGunung(String id) {
+        for (Gunung g : daftarGunung) {
+            if (g.getIdGunung().equals(id)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    /** Mencari gunung pemilik suatu jalur. */
+    public Gunung cariGunungDariJalur(JalurPendakian jalur) {
+        for (Gunung g : daftarGunung) {
+            if (g.getDaftarJalur().contains(jalur)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
     /** Titik awal aplikasi: memuat data lalu menampilkan halaman login. */
     public void jalankan() {
         muatData();
@@ -115,6 +142,10 @@ public class SistemGunungKu {
 
     public List<Reservasi> getDaftarReservasi() {
         return daftarReservasi;
+    }
+
+    public List<Gunung> getDaftarGunung() {
+        return daftarGunung;
     }
 
     public Pengguna getPenggunaAktif() {

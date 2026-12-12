@@ -2,6 +2,7 @@ package com.gunungku.view;
 
 import com.gunungku.controller.SistemGunungKu;
 import com.gunungku.model.Admin;
+import com.gunungku.model.Gunung;
 import com.gunungku.model.Pendaki;
 import com.gunungku.model.Pengguna;
 import com.gunungku.model.PetugasBasecamp;
@@ -103,13 +104,31 @@ public class MainFrame extends JFrame {
      */
     private JComponent buatHalaman(String menu) {
         switch (menu) {
-            // Anggota lain menambahkan "case" halaman fiturnya di sini pada gilirannya.
+            // ---- Fitur 2 (Shafa) ----
+            case "Dashboard":
+                ((Admin) pengguna).lihatLaporanOkupansi();
+                return new DashboardAdminPanel(this);
+            case "Kelola Gunung":
+                ((Admin) pengguna).kelolaGunung();
+                return new KelolaGunungPanel(this);
+            case "Kuota Harian":
+                ((Admin) pengguna).aturKuota();
+                return new KuotaHarianPanel(this);
+            case "Laporan Okupansi":
+                return new LaporanOkupansiPanel(this);
+            case "Jelajah Gunung":
+                return new JelajahGunungPanel(this);
             default:
                 return new PanelSegeraHadir(this, menu);
         }
     }
 
     // ============ JEMBATAN ANTAR FITUR (diisi sesuai giliran) ============
+
+    /** Fitur 3 (Inaba): SEMENTARA - diisi pada Giliran 3. */
+    public void bukaFormReservasi(Gunung g) {
+        Notifikasi.peringatan(this, "Fitur reservasi belum digabungkan (Giliran 3 - Inaba).");
+    }
 
     /** Fitur 4 (Novena): SEMENTARA - diisi pada Giliran 4. */
     public void bukaPembayaran(Reservasi r) {
