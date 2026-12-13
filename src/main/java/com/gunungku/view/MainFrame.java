@@ -118,6 +118,9 @@ public class MainFrame extends JFrame {
                 return new LaporanOkupansiPanel(this);
             case "Jelajah Gunung":
                 return new JelajahGunungPanel(this);
+            // ---- Fitur 3 (Inaba) ----
+            case "Reservasi Saya":
+                return new ReservasiSayaPanel(this);
             default:
                 return new PanelSegeraHadir(this, menu);
         }
@@ -125,9 +128,22 @@ public class MainFrame extends JFrame {
 
     // ============ JEMBATAN ANTAR FITUR (diisi sesuai giliran) ============
 
-    /** Fitur 3 (Inaba): SEMENTARA - diisi pada Giliran 3. */
+    /** Fitur 3 (Inaba): membuka form reservasi untuk gunung terpilih. */
     public void bukaFormReservasi(Gunung g) {
-        Notifikasi.peringatan(this, "Fitur reservasi belum digabungkan (Giliran 3 - Inaba).");
+        if (!(pengguna instanceof Pendaki)) {
+            return;
+        }
+        FormReservasiDialog dlg = new FormReservasiDialog(this, (Pendaki) pengguna, g);
+        dlg.setVisible(true);
+        Reservasi baru = dlg.getHasil();
+        if (baru != null) {
+            if (Notifikasi.konfirmasi(this, "Reservasi " + baru.getIdReservasi() + " berhasil dibuat.\n"
+                    + "Total tagihan " + Format.rupiah(baru.getTotalBiaya()) + ". Bayar sekarang?")) {
+                bukaPembayaran(baru);
+            } else {
+                bukaHalaman("Reservasi Saya");
+            }
+        }
     }
 
     /** Fitur 4 (Novena): SEMENTARA - diisi pada Giliran 4. */
