@@ -2,6 +2,7 @@ package com.gunungku.controller;
 
 import com.gunungku.database.GunungDAO;
 import com.gunungku.database.PenggunaDAO;
+import com.gunungku.database.ReservasiDAO;
 import com.gunungku.exception.AutentikasiException;
 import com.gunungku.exception.ValidasiException;
 import com.gunungku.model.Gunung;
@@ -12,7 +13,9 @@ import com.gunungku.model.Reservasi;
 import com.gunungku.util.IdGenerator;
 import com.gunungku.view.LoginFrame;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.swing.SwingUtilities;
 
 /**
@@ -48,6 +51,25 @@ public class SistemGunungKu {
         // Fitur 2 (Shafa): gunung, jalur, kuota
         daftarGunung.clear();
         daftarGunung.addAll(new GunungDAO().semua());
+
+        // Fitur 3 (Inaba): reservasi + anggota
+        Map<String, Pengguna> petaPengguna = new HashMap<>();
+        for (Pengguna p : daftarPengguna) {
+            petaPengguna.put(p.getIdPengguna(), p);
+        }
+        Map<String, JalurPendakian> petaJalur = new HashMap<>();
+        for (Gunung g : daftarGunung) {
+            for (JalurPendakian j : g.getDaftarJalur()) {
+                petaJalur.put(j.getIdJalur(), j);
+            }
+        }
+        daftarReservasi.clear();
+        daftarReservasi.addAll(new ReservasiDAO().semua(petaPengguna, petaJalur));
+        Map<String, Reservasi> petaReservasi = new HashMap<>();
+        for (Reservasi r : daftarReservasi) {
+            r.getKetua().tambahRiwayat(r);
+            petaReservasi.put(r.getIdReservasi(), r);
+        }
     }
 
     /** Menyimpan pengguna baru setelah memastikan email belum dipakai. */

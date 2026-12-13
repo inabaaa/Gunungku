@@ -5,6 +5,7 @@ import com.gunungku.exception.ValidasiException;
 import com.gunungku.model.Gunung;
 import com.gunungku.model.JalurPendakian;
 import com.gunungku.model.KuotaHarian;
+import com.gunungku.model.Reservasi;
 import com.gunungku.model.StatusGunung;
 import com.gunungku.util.IdGenerator;
 import java.time.LocalDate;
@@ -85,8 +86,22 @@ public class GunungController {
         dao.ubahGunung(g);
     }
 
+    private boolean adaReservasi(JalurPendakian j) {
+        for (Reservasi r : sistem.getDaftarReservasi()) {
+            if (r.getJalur() == j) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void hapusGunung(Gunung g) throws ValidasiException {
-        // Pengecekan riwayat reservasi ditambahkan Inaba pada Giliran 3.
+        for (JalurPendakian j : g.getDaftarJalur()) {
+            if (adaReservasi(j)) {
+                throw new ValidasiException("Gunung " + g.getNama() + " memiliki riwayat reservasi. "
+                        + "Ubah statusnya menjadi Ditutup sebagai gantinya.");
+            }
+        }
         dao.hapusGunung(g.getIdGunung());
         sistem.getDaftarGunung().remove(g);
     }
@@ -128,7 +143,9 @@ public class GunungController {
     }
 
     public void hapusJalur(Gunung g, JalurPendakian j) throws ValidasiException {
-        // Pengecekan riwayat reservasi ditambahkan Inaba pada Giliran 3.
+        if (adaReservasi(j)) {
+            throw new ValidasiException("Jalur " + j.getNamaJalur() + " sudah memiliki reservasi dan tidak bisa dihapus.");
+        }
         dao.hapusJalur(j.getIdJalur());
         g.hapusJalur(j.getIdJalur());
     }
