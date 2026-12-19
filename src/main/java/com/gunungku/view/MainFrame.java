@@ -121,6 +121,9 @@ public class MainFrame extends JFrame {
             // ---- Fitur 3 (Inaba) ----
             case "Reservasi Saya":
                 return new ReservasiSayaPanel(this);
+            // ---- Fitur 4 (Novena) ----
+            case "Tiket Saya":
+                return new TiketSayaPanel(this);
             default:
                 return new PanelSegeraHadir(this, menu);
         }
@@ -146,14 +149,23 @@ public class MainFrame extends JFrame {
         }
     }
 
-    /** Fitur 4 (Novena): SEMENTARA - diisi pada Giliran 4. */
+    /** Fitur 4 (Novena): membuka dialog pembayaran. */
     public void bukaPembayaran(Reservasi r) {
-        Notifikasi.peringatan(this, "Fitur pembayaran belum digabungkan (Giliran 4 - Novena).");
+        PembayaranDialog dlg = new PembayaranDialog(this, r);
+        dlg.setVisible(true);
+        if (dlg.isBerhasil()) {
+            bukaTiket(r);
+            bukaHalaman("Tiket Saya");
+        } else {
+            segarkan();
+        }
     }
 
-    /** Fitur 4 (Novena): SEMENTARA - diisi pada Giliran 4. */
+    /** Fitur 4 (Novena): menampilkan tiket. */
     public void bukaTiket(Reservasi r) {
-        Notifikasi.peringatan(this, "Fitur tiket belum digabungkan (Giliran 4 - Novena).");
+        if (r.getTiket() != null) {
+            new TiketDialog(this, r.getTiket()).setVisible(true);
+        }
     }
 
     // ===================== SIDEBAR & HEADER =====================

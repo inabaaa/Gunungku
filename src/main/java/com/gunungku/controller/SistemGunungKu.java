@@ -17,6 +17,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.SwingUtilities;
+import com.gunungku.database.PembayaranDAO;
+import com.gunungku.model.Pembayaran;
+import com.gunungku.model.Tiket;
 
 /**
  * [Anggota 1 - Gracella] Controller utama aplikasi.
@@ -32,6 +35,7 @@ public class SistemGunungKu {
     private Pengguna penggunaAktif;
 
     private final PenggunaDAO penggunaDAO = new PenggunaDAO();
+    private final PembayaranDAO pembayaranDAO = new PembayaranDAO();
 
     private SistemGunungKu() {
     }
