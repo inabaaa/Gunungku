@@ -124,6 +124,13 @@ public class MainFrame extends JFrame {
             // ---- Fitur 4 (Novena) ----
             case "Tiket Saya":
                 return new TiketSayaPanel(this);
+            // ---- Fitur 5 (Inaba) ----
+            case "Check-in":
+                return new CheckInPanel(this);
+            case "Check-out":
+                return new CheckOutPanel(this);
+            case "Riwayat Pendakian":
+                return new RiwayatPendakianPanel(this);
             default:
                 return new PanelSegeraHadir(this, menu);
         }
