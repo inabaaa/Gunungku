@@ -1,15 +1,19 @@
 package com.gunungku.controller;
 
 import com.gunungku.database.GunungDAO;
+import com.gunungku.database.LogPendakianDAO;
+import com.gunungku.database.PembayaranDAO;
 import com.gunungku.database.PenggunaDAO;
 import com.gunungku.database.ReservasiDAO;
 import com.gunungku.exception.AutentikasiException;
 import com.gunungku.exception.ValidasiException;
 import com.gunungku.model.Gunung;
 import com.gunungku.model.JalurPendakian;
+import com.gunungku.model.LogPendakian;
 import com.gunungku.model.Pendaki;
 import com.gunungku.model.Pengguna;
 import com.gunungku.model.Reservasi;
+import com.gunungku.model.Tiket;
 import com.gunungku.util.IdGenerator;
 import com.gunungku.view.LoginFrame;
 import java.util.ArrayList;
@@ -17,9 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.SwingUtilities;
-import com.gunungku.database.PembayaranDAO;
-import com.gunungku.model.Pembayaran;
-import com.gunungku.model.Tiket;
 
 /**
  * [Anggota 1 - Gracella] Controller utama aplikasi.
@@ -32,10 +33,10 @@ public class SistemGunungKu {
     private final List<Pengguna> daftarPengguna = new ArrayList<>();
     private final List<Gunung> daftarGunung = new ArrayList<>();
     private final List<Reservasi> daftarReservasi = new ArrayList<>();
+    private final List<LogPendakian> daftarLog = new ArrayList<>();
     private Pengguna penggunaAktif;
 
     private final PenggunaDAO penggunaDAO = new PenggunaDAO();
-    private final PembayaranDAO pembayaranDAO = new PembayaranDAO();
 
     private SistemGunungKu() {
     }
@@ -74,6 +75,19 @@ public class SistemGunungKu {
             r.getKetua().tambahRiwayat(r);
             petaReservasi.put(r.getIdReservasi(), r);
         }
+
+        // Fitur 4 (Novena): tiket
+        new PembayaranDAO().muatTiket(petaReservasi);
+
+        // Fitur 5 (Inaba): log pendakian
+        Map<String, Tiket> petaTiket = new HashMap<>();
+        for (Reservasi r : daftarReservasi) {
+            if (r.getTiket() != null) {
+                petaTiket.put(r.getTiket().getKodeTiket(), r.getTiket());
+            }
+        }
+        daftarLog.clear();
+        daftarLog.addAll(new LogPendakianDAO().semua(petaTiket, petaPengguna));
     }
 
     /** Menyimpan pengguna baru setelah memastikan email belum dipakai. */
@@ -172,6 +186,10 @@ public class SistemGunungKu {
 
     public List<Gunung> getDaftarGunung() {
         return daftarGunung;
+    }
+
+    public List<LogPendakian> getDaftarLog() {
+        return daftarLog;
     }
 
     public Pengguna getPenggunaAktif() {
