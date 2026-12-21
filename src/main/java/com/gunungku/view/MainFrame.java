@@ -104,6 +104,9 @@ public class MainFrame extends JFrame {
      */
     private JComponent buatHalaman(String menu) {
         switch (menu) {
+            // ---- Fitur 1 (Gracella) ----
+            case "Beranda":
+                return new BerandaPendakiPanel(this);
             // ---- Fitur 2 (Shafa) ----
             case "Dashboard":
                 ((Admin) pengguna).lihatLaporanOkupansi();
@@ -124,6 +127,13 @@ public class MainFrame extends JFrame {
             // ---- Fitur 4 (Novena) ----
             case "Tiket Saya":
                 return new TiketSayaPanel(this);
+            // ---- Fitur 5 (Inaba) ----
+            case "Check-in":
+                return new CheckInPanel(this);
+            case "Check-out":
+                return new CheckOutPanel(this);
+            case "Riwayat Pendakian":
+                return new RiwayatPendakianPanel(this);
             default:
                 return new PanelSegeraHadir(this, menu);
         }
