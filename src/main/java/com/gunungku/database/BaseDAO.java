@@ -24,6 +24,7 @@ public abstract class BaseDAO {
     }
 
     /** Menjalankan beberapa query sebagai satu transaksi: commit jika semua berhasil, rollback jika gagal. */
+    
     protected void transaksi(String namaProses, Aksi aksi) {
         Connection c = koneksi();
         try {

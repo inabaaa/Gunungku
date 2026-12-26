@@ -140,6 +140,7 @@ public class FormReservasiDialog extends JDialog {
     private JPanel buatBanner() {
         LukisanGunung banner = new LukisanGunung(gunung.getNama(), new BorderLayout());
         banner.setPreferredSize(new Dimension(800, 110));
+        banner.setFoto(gunung.getFotoPath());
         banner.setTampilSalju(false);
         banner.setBayangan(true);
         banner.setBorder(BorderFactory.createEmptyBorder(20, 24, 18, 24));

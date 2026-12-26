@@ -29,6 +29,7 @@ public class GunungDAO extends BaseDAO {
                     Gunung g = new Gunung(rs.getString("id_gunung"), rs.getString("nama"),
                             rs.getString("lokasi"), rs.getInt("ketinggian_mdpl"));
                     g.setStatus(StatusGunung.valueOf(rs.getString("status")));
+                    g.setFotoPath(rs.getString("foto_path"));
                     petaGunung.put(g.getIdGunung(), g);
                 }
             }
@@ -65,12 +66,15 @@ public class GunungDAO extends BaseDAO {
     public void simpanGunung(Gunung g) {
         eksekusi("menyimpan gunung", c -> {
             try (PreparedStatement ps = c.prepareStatement(
-                    "INSERT INTO gunung (id_gunung, nama, lokasi, ketinggian_mdpl, status) VALUES (?,?,?,?,?)")) {
+                    "INSERT INTO gunung "
+                    + "(id_gunung, nama, lokasi, ketinggian_mdpl, status, foto_path) "
+                    + "VALUES (?,?,?,?,?,?)")) {
                 ps.setString(1, g.getIdGunung());
                 ps.setString(2, g.getNama());
                 ps.setString(3, g.getLokasi());
                 ps.setInt(4, g.getKetinggianMdpl());
                 ps.setString(5, g.getStatus().name());
+                ps.setString(6, g.getFotoPath());
                 ps.executeUpdate();
             }
         });
@@ -80,12 +84,14 @@ public class GunungDAO extends BaseDAO {
     public void ubahGunung(Gunung g) {
         eksekusi("mengubah gunung", c -> {
             try (PreparedStatement ps = c.prepareStatement(
-                    "UPDATE gunung SET nama=?, lokasi=?, ketinggian_mdpl=?, status=? WHERE id_gunung=?")) {
+                    "UPDATE gunung SET nama=?, lokasi=?, ketinggian_mdpl=?, " 
+                    + "status=?, foto_path=? WHERE id_gunung=?")) {
                 ps.setString(1, g.getNama());
                 ps.setString(2, g.getLokasi());
                 ps.setInt(3, g.getKetinggianMdpl());
                 ps.setString(4, g.getStatus().name());
-                ps.setString(5, g.getIdGunung());
+                ps.setString(5, g.getFotoPath());
+                ps.setString(6, g.getIdGunung());
                 ps.executeUpdate();
             }
         });

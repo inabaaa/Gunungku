@@ -55,19 +55,21 @@ public class GunungController {
         }
     }
 
-    public Gunung tambahGunung(String nama, String lokasi, int mdpl) throws ValidasiException {
+    public Gunung tambahGunung(String nama, String lokasi, int mdpl, String fotoPath) throws ValidasiException {
         validasiGunung(nama, lokasi, mdpl);
         Gunung g = new Gunung(IdGenerator.buat("GNG"), nama.trim(), lokasi.trim(), mdpl);
+        g.setFotoPath(fotoPath);
         dao.simpanGunung(g);
         sistem.getDaftarGunung().add(g);
         return g;
     }
 
-    public void ubahGunung(Gunung g, String nama, String lokasi, int mdpl) throws ValidasiException {
+    public void ubahGunung(Gunung g, String nama, String lokasi, int mdpl, String fotoPath) throws ValidasiException {
         validasiGunung(nama, lokasi, mdpl);
         g.setNama(nama.trim());
         g.setLokasi(lokasi.trim());
         g.setKetinggianMdpl(mdpl);
+        g.setFotoPath(fotoPath);
         dao.ubahGunung(g);
     }
 
