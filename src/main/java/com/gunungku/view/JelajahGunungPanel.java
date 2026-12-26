@@ -69,6 +69,7 @@ public class JelajahGunungPanel extends Halaman {
         // Gambar + badge status + ketinggian
         LukisanGunung gambar = new LukisanGunung(g.getNama(), new BorderLayout());
         gambar.setPreferredSize(new Dimension(300, 150));
+        gambar.setFoto(g.getFotoPath());
         gambar.setSudutAtas(18);
         gambar.setBorder(BorderFactory.createEmptyBorder(12, 12, 10, 12));
         JPanel atas = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));

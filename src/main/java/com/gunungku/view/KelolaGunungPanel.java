@@ -194,6 +194,7 @@ public class KelolaGunungPanel extends Halaman {
         d.setVisible(true);
         if (d.isBerhasil()) {
             muatGunung();
+            frame.segarkan();
         }
     }
 

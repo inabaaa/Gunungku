@@ -37,7 +37,7 @@ public class Admin extends Pengguna {
 
     @Override
     public String[] getDaftarMenu() {
-        return new String[]{"Dashboard", "Kelola Gunung", "Kuota Harian", "Laporan Okupansi"};
+        return new String[]{"Dashboard", "Kelola Gunung", "Kelola Banner Beranda", "Kuota Harian", "Laporan Okupansi"};
     }
 
     @Override

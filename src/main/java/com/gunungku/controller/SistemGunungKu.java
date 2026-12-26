@@ -21,6 +21,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.SwingUtilities;
+import com.gunungku.database.BannerDAO;
+import com.gunungku.model.BannerBeranda;
 
 /**
  * [Anggota 1 - Gracella] Controller utama aplikasi.
@@ -35,6 +37,7 @@ public class SistemGunungKu {
     private final List<Reservasi> daftarReservasi = new ArrayList<>();
     private final List<LogPendakian> daftarLog = new ArrayList<>();
     private Pengguna penggunaAktif;
+    private BannerBeranda bannerBeranda;
 
     private final PenggunaDAO penggunaDAO = new PenggunaDAO();
 
@@ -56,6 +59,18 @@ public class SistemGunungKu {
         // Fitur 2 (Shafa): gunung, jalur, kuota
         daftarGunung.clear();
         daftarGunung.addAll(new GunungDAO().semua());
+        
+        // Fitur Banner Beranda
+        bannerBeranda = new BannerDAO().ambilBanner();
+        
+        if (bannerBeranda == null) {
+            bannerBeranda = new BannerBeranda(
+                    1,
+                    "Selamat Datang di GunungKu!",
+                    "Temukan pengalaman pendakian terbaikmu.",
+                    null
+            );
+        }
 
         // Fitur 3 (Inaba): reservasi + anggota
         Map<String, Pengguna> petaPengguna = new HashMap<>();
@@ -195,4 +210,20 @@ public class SistemGunungKu {
     public Pengguna getPenggunaAktif() {
         return penggunaAktif;
     }
+    
+    /**
+     * Mengambil pengaturan banner beranda.
+    */
+    public BannerBeranda getBannerBeranda() {
+        return bannerBeranda;
+    }
+
+    /**
+     * Menyimpan perubahan pengaturan banner.
+    */
+    public void simpanBannerBeranda(BannerBeranda banner) {
+        new BannerDAO().simpanBanner(banner);
+        this.bannerBeranda = banner;
+    }
+
 }

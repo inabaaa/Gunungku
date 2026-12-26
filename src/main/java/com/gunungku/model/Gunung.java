@@ -10,6 +10,7 @@ public class Gunung {
     private String lokasi;
     private int ketinggianMdpl;
     private StatusGunung status;
+    private String fotoPath;
     private final List<JalurPendakian> daftarJalur = new ArrayList<>();
 
     public Gunung(String id, String nama, String lokasi, int ketinggianMdpl) {
@@ -46,6 +47,14 @@ public class Gunung {
 
     public void setKetinggianMdpl(int m) {
         this.ketinggianMdpl = m;
+    }
+    
+    public String getFotoPath() {
+        return fotoPath;
+    }
+    
+    public void setFotoPath(String fotoPath) {
+        this.fotoPath = fotoPath;
     }
 
     public void tambahJalur(JalurPendakian j) {

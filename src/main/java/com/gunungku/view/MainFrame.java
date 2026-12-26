@@ -114,6 +114,8 @@ public class MainFrame extends JFrame {
             case "Kelola Gunung":
                 ((Admin) pengguna).kelolaGunung();
                 return new KelolaGunungPanel(this);
+            case "Kelola Banner Beranda":
+                return new KelolaBannerPanel(this);
             case "Kuota Harian":
                 ((Admin) pengguna).aturKuota();
                 return new KuotaHarianPanel(this);

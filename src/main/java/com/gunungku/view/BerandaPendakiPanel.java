@@ -1,5 +1,6 @@
 package com.gunungku.view;
 
+import com.gunungku.model.BannerBeranda;
 import com.gunungku.controller.SistemGunungKu;
 import com.gunungku.model.Gunung;
 import com.gunungku.model.Pendaki;
@@ -89,38 +90,70 @@ public class BerandaPendakiPanel extends Halaman {
         isi.add(tengah, BorderLayout.CENTER);
         add(isi, BorderLayout.CENTER);
     }
-
+    
     private JPanel buatHero(Pendaki p) {
-        LukisanGunung hero = new LukisanGunung("Beranda" + p.getNama(), new BorderLayout());
+        BannerBeranda banner = SistemGunungKu.getInstance()
+                .getBannerBeranda();
+
+        LukisanGunung hero = new LukisanGunung(
+                "Beranda" + p.getNama(),
+                new BorderLayout()
+        );
+        
+        if (banner != null && banner.getFotoPath() != null) {
+        hero.setFoto(banner.getFotoPath());
+        }
+        
         hero.setPreferredSize(new Dimension(800, 190));
         hero.setSudutPenuh(20);
         hero.setBayangan(true);
         hero.setBorder(BorderFactory.createEmptyBorder(30, 32, 26, 32));
+
         JPanel teks = new JPanel();
         teks.setOpaque(false);
         teks.setLayout(new BoxLayout(teks, BoxLayout.Y_AXIS));
-        JLabel sapa = new JLabel("Halo, " + p.getNama().split(" ")[0] + "!");
-        sapa.setFont(Tema.font(Font.BOLD, 28f));
-        sapa.setForeground(Color.WHITE);
-        JLabel sub = new JLabel("Puncak mana yang ingin kamu daki berikutnya?");
-        sub.setFont(Tema.font(Font.PLAIN, 15f));
-        sub.setForeground(new Color(255, 255, 255, 220));
-        teks.add(sapa);
+
+        String judul = banner != null
+                ? banner.getJudul()
+                : "Selamat Datang di GunungKu!";
+        
+        String deskripsi = banner != null
+                ? banner.getDeskripsi()
+                : "Temukan pengalaman pendakian terbaikmu.";
+
+        JLabel lblJudul = new JLabel(judul);
+        lblJudul.setFont(Tema.font(Font.BOLD, 28f));
+        lblJudul.setForeground(Color.WHITE);
+
+        JLabel lblDeskripsi = new JLabel(deskripsi);
+        lblDeskripsi.setFont(Tema.font(Font.PLAIN, 15f));
+        lblDeskripsi.setForeground(new Color(255, 255, 255, 220));
+
+        teks.add(lblJudul);
         teks.add(javax.swing.Box.createVerticalStrut(6));
-        teks.add(sub);
+        teks.add(lblDeskripsi);
         teks.add(javax.swing.Box.createVerticalStrut(16));
+
         JButton cari = Tema.tombolAksen("Jelajah Gunung");
-        cari.addActionListener(e -> frame.bukaHalaman("Jelajah Gunung"));
+        cari.addActionListener(e ->
+                frame.bukaHalaman("Jelajah Gunung")
+        );
+        
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         tombol.setOpaque(false);
         tombol.setAlignmentX(LEFT_ALIGNMENT);
         tombol.add(cari);
-        sapa.setAlignmentX(LEFT_ALIGNMENT);
-        sub.setAlignmentX(LEFT_ALIGNMENT);
+
+        lblJudul.setAlignmentX(LEFT_ALIGNMENT);
+        lblDeskripsi.setAlignmentX(LEFT_ALIGNMENT);
+
         teks.add(tombol);
+
         hero.add(teks, BorderLayout.WEST);
+
         return hero;
     }
+
 
     private JPanel buatTerdekat(Reservasi r) {
         PanelKartu k = new PanelKartu(new BorderLayout(0, 14), 20);
@@ -189,6 +222,7 @@ public class BerandaPendakiPanel extends Halaman {
             LukisanGunung mini = new LukisanGunung(g.getNama());
             mini.setPreferredSize(new Dimension(64, 44));
             mini.setTampilSalju(false);
+            mini.setFoto(g.getFotoPath());
             baris.add(mini, BorderLayout.WEST);
             JPanel teks = new JPanel(new GridLayout(2, 1));
             teks.setOpaque(false);
